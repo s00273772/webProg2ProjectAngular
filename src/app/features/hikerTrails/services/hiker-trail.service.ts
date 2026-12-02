@@ -4,6 +4,7 @@ import { catchError, Observable } from 'rxjs';
 import { HikerTrail, HikerTrailList, CreateHikerTrailDto, UpdateHikerTrailDto } from '../models/hikerTrail';
 import { map } from 'rxjs';
 import { throwError } from 'rxjs';
+import { environment } from '../../../../environments/environment.development';
 
 @Injectable({
   providedIn: 'root',
@@ -12,7 +13,7 @@ export class HikerTrailService {
   private http = inject(HttpClient);
   
     //should be read from an env variable
-    private apiUrl = 'http://localhost:3000/api/v1/hikerTrails';
+    private apiUrl = `${environment.apiUri}/hikerTrails`;
   
     
     getHikerTrails(): Observable<HikerTrail[]>{

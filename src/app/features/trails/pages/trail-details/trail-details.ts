@@ -10,6 +10,7 @@ import { withLoadState } from '../../../../shared/load-state';
 import { Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-trail-details',
@@ -21,6 +22,7 @@ export class TrailDetails{
   
   private trailService = inject(TrailService);
   private readonly router = inject(Router);
+  private snackBar = inject(MatSnackBar);
 
   readonly id = input.required<string>();
   readonly initial: LoadState<Trail> = {status: 'loading'};
@@ -46,12 +48,20 @@ export class TrailDetails{
       next: () => this.router.navigate(['/trails']),
       error: (err: Error) => {
         this.deleteError.set(err.message);
+        this.openErrorSnackBar(err.message)
         this.deleting.set(false);
       },
 
 
     });
 
+  }
+
+  private openErrorSnackBar(message: string): void {
+    this.snackBar.open(message, 'Dismiss', {
+       duration: 15000,               // how long the snackbar stays visible (ms)
+      panelClass: ['error-snackbar'] // define this class in styles.scss
+    });
   }
   
 }

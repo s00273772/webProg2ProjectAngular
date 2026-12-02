@@ -8,7 +8,8 @@ import { HikerForm } from './features/hikers/pages/hiker-form/hiker-form';
 import { HikerTrailList } from './features/hikerTrails/pages/hiker-trail-list/hiker-trail-list';
 import { HikerTrailForm } from './features/hikerTrails/pages/hiker-trail-form/hiker-trail-form';
 import { HikerTrailDetails } from './features/hikerTrails/pages/hiker-trail-details/hiker-trail-details';
-
+import { Register } from './features/auth/pages/register/register';
+import { Login } from './features/auth/pages/login/login';
 
 export const routes: Routes = [
 
@@ -65,4 +66,15 @@ export const routes: Routes = [
         path: 'hikerTrails/:id/edit',
         component: HikerTrailForm
     },
+    {
+        path: 'register',
+        component: Register
+    },
+    {
+        
+        path: 'login',
+        component: Login
+    },
+    
+
 ];

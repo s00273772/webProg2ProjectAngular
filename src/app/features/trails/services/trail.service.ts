@@ -4,7 +4,7 @@ import { catchError, Observable } from 'rxjs';
 import { Trail, TrailList, CreateTrailDto, UpdateTrailDto } from '../models/trail.model';
 import { map } from 'rxjs';
 import { throwError } from 'rxjs';
-
+import { environment } from '../../../../environments/environment.development';
 
 
 @Injectable({
@@ -14,7 +14,7 @@ export class TrailService {
   private http = inject(HttpClient);
 
   //should be read from an env variable
-  private apiUrl = 'http://localhost:3000/api/v1/trails';
+  private apiUrl = `${environment.apiUri}/trails`;
   
 
   //ChatGPT needed to create an interface for the trails object as the trails are stored inside a trails object

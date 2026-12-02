@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { catchError, Observable } from 'rxjs';
 import { Hiker, CreateHikerDto, UpdateHikerDto } from '../models/hiker.model';
 import { throwError } from 'rxjs';
+import { environment } from '../../../../environments/environment.development';
 
 @Injectable({
   providedIn: 'root',
@@ -11,7 +12,7 @@ export class HikerService {
   private http = inject(HttpClient);
 
   //should be read from an env variable
-  private apiUrl = 'http://localhost:3000/api/v1/hikers';
+  private apiUrl = `${environment.apiUri}/hikers`;
 
   
   getHikers(): Observable<Hiker[]>{
