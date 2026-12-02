@@ -14,11 +14,14 @@
   @if(s.data.locationCoordinates?.coordinates?.[0] !== 0){
     <p>Location coordinates: {{s.data.locationCoordinates?.coordinates}}</p>
   }
-  <a matButton="filled" [routerLink]="['/trails', s.data._id, 'edit']">Edit trail</a>
-  <a matButton="filled" [routerLink]="['/hikerTrails/new']">Log a hike for this trail</a>
-  <button matButton="outlined" (click)="deleteTrail(s.data)" [disabled]="deleting()">
-    Delete
-  </button>
+
+  @if (isAuthenicated()) {
+    <a matButton="filled" [routerLink]="['/trails', s.data._id, 'edit']">Edit trail</a>
+    <a matButton="filled" [routerLink]="['/hikerTrails/new']">Log a hike for this trail</a>
+    <button matButton="outlined" (click)="deleteTrail(s.data)" [disabled]="deleting()">
+      Delete
+    </button>
+  }
 
   @if(deleteError(); as message){
     <p class="error">{{message}}</p>

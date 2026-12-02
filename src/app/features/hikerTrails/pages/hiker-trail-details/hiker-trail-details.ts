@@ -10,6 +10,7 @@ import { Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { HikerTrail } from '../../models/hikerTrail';
 import { MatCardModule } from '@angular/material/card';
+import { AuthCustomService } from '../../../../core/auth/auth-custom.service';
 
 @Component({
   selector: 'app-hiker-trail-details',
@@ -20,6 +21,10 @@ import { MatCardModule } from '@angular/material/card';
 export class HikerTrailDetails {
   private hikerTrailService = inject(HikerTrailService);
     private readonly router = inject(Router);
+
+    private authService = inject(AuthCustomService);
+  isAuthenicated = this.authService.isAuthenticated;
+
   
     readonly id = input.required<string>();
     readonly initial: LoadState<HikerTrail> = {status: 'loading'};

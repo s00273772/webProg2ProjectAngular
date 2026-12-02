@@ -10,6 +10,7 @@ import { HikerTrailForm } from './features/hikerTrails/pages/hiker-trail-form/hi
 import { HikerTrailDetails } from './features/hikerTrails/pages/hiker-trail-details/hiker-trail-details';
 import { Register } from './features/auth/pages/register/register';
 import { Login } from './features/auth/pages/login/login';
+import { authGuard } from './core/auth/auth-guard';
 
 export const routes: Routes = [
 
@@ -24,7 +25,7 @@ export const routes: Routes = [
     },
     {
         path:'trails/new',
-        component: TrailForm
+        component: TrailForm, canActivate: [authGuard]
     },
     {
         path: 'trails/:id',
@@ -32,7 +33,7 @@ export const routes: Routes = [
     },
     {
         path: 'trails/:id/edit',
-        component: TrailForm
+        component: TrailForm, canActivate: [authGuard]
     },
     {
         path: 'hikers',
@@ -40,7 +41,7 @@ export const routes: Routes = [
     },
     {
         path:'hikers/new',
-        component: HikerForm
+        component: HikerForm, canActivate: [authGuard]
     },
     {
         path: 'hikers/:id',
@@ -48,7 +49,7 @@ export const routes: Routes = [
     },
     {
         path: 'hikers/:id/edit',
-        component: HikerForm
+        component: HikerForm, canActivate: [authGuard]
     },
     {
         path: 'hikerTrails',
@@ -56,7 +57,7 @@ export const routes: Routes = [
     },
     {
         path:'hikerTrails/new',
-        component: HikerTrailForm
+        component: HikerTrailForm, canActivate: [authGuard]
     },
     {
         path: 'hikerTrails/:id',
@@ -64,7 +65,7 @@ export const routes: Routes = [
     },
     {
         path: 'hikerTrails/:id/edit',
-        component: HikerTrailForm
+        component: HikerTrailForm, canActivate: [authGuard]
     },
     {
         path: 'register',

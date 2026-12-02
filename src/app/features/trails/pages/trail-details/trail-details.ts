@@ -11,6 +11,7 @@ import { Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { AuthCustomService } from '../../../../core/auth/auth-custom.service';
 
 @Component({
   selector: 'app-trail-details',
@@ -23,6 +24,10 @@ export class TrailDetails{
   private trailService = inject(TrailService);
   private readonly router = inject(Router);
   private snackBar = inject(MatSnackBar);
+
+  private authService = inject(AuthCustomService);
+  isAuthenicated = this.authService.isAuthenticated;
+
 
   readonly id = input.required<string>();
   readonly initial: LoadState<Trail> = {status: 'loading'};
