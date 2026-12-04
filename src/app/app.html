@@ -2,12 +2,13 @@
     <span>Hiking Trails App</span>
     <span>{{ auth.currentUser()?.username }}</span>
     <a mat-button href="/trails">Trails</a>
-    <a mat-button href="/hikerTrails/new">Log a hike</a>
-    <a mat-button href="/hikers/new">Sign up</a>
+    
     @if (auth.isAuthenticated()) {
-    <button mat-button (click)="auth.logout()">Logout</button>
+        <a mat-button href="/hikerTrails/new">Log a hike</a>
+        <button mat-button (click)="auth.logout()">Logout</button>
     } @else {
-    <a mat-button routerLink="/login">Login</a>
+        <a mat-button href="/hikers/new">Sign up</a>
+        <a mat-button routerLink="/login">Login</a>
     }
 
 </mat-toolbar>

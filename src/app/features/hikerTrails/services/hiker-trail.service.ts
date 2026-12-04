@@ -1,4 +1,4 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { catchError, Observable } from 'rxjs';
 import { HikerTrail, HikerTrailList, CreateHikerTrailDto, UpdateHikerTrailDto } from '../models/hikerTrail';
@@ -16,9 +16,16 @@ export class HikerTrailService {
     private apiUrl = `${environment.apiUri}/hikerTrails`;
   
     
-    getHikerTrails(): Observable<HikerTrail[]>{
+    getHikerTrails(filter?: number): Observable<HikerTrail[]>{
+
+      let baseParams = new HttpParams();
+
+    if (filter){
+      baseParams = baseParams.set('rating', filter)
+    } 
+
       return this.http
-      .get<HikerTrailList>(this.apiUrl)
+      .get<HikerTrailList>(this.apiUrl, {params: baseParams})
       .pipe(
             map(response => response.hikerTrails),
             catchError((err) => this.handleError(err)));;

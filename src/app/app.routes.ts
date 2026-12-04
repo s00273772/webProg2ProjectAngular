@@ -41,7 +41,7 @@ export const routes: Routes = [
     },
     {
         path:'hikers/new',
-        component: HikerForm, canActivate: [authGuard]
+        component: HikerForm
     },
     {
         path: 'hikers/:id',
