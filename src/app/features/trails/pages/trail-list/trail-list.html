@@ -16,6 +16,16 @@
   }
   </mat-select>
 </mat-form-field>
+<mat-form-field>
+  <mat-label>Difficulty Level</mat-label>
+  <mat-select formControlName="difficultyLevel" (selectionChange)="difficultyLevelChanged()">
+    <mat-option value="">All</mat-option>
+    <mat-option value="Easy">Easy</mat-option>
+    <mat-option value="Moderate">Moderate</mat-option>
+    <mat-option value="Strenuous">Strenuous</mat-option>
+    <mat-option value="Extreme">Extreme</mat-option>
+  </mat-select>
+</mat-form-field>
 </form>
 
 <div class="trail-list-container">

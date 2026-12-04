@@ -14,6 +14,9 @@ import { signal } from '@angular/core';
 import { Trail } from '../../models/trail.model';
 import { switchMap } from 'rxjs';
 
+//ChatGPT
+import { combineLatest } from 'rxjs';
+
 
 @Component({
   selector: 'app-trail-list',
@@ -26,10 +29,13 @@ export class TrailList {
   private formBuilder = inject(FormBuilder);
 
   readonly trailName = signal('');
+  readonly difficultyLevel = signal('');
+
   readonly initial: LoadState<Trail[]> = {status: 'loading'};
 
   filterTrailsForm = this.formBuilder.nonNullable.group({
-      trailName: ['']
+      trailName: [''],
+      difficultyLevel: ['']
     });
 
   trails = toSignal(this.trailService.getTrails());
@@ -41,12 +47,23 @@ export class TrailList {
     this.trailName.set(trailName);
   }
 
+  //Youtube video
+  difficultyLevelChanged(){
+   const difficultyLevel = this.filterTrailsForm.controls['difficultyLevel'].value;
+    
+    this.difficultyLevel.set(difficultyLevel);
+  }
+
   //I used ChatGPT to explain the state change for getTrailById in more detail
   //then I implemented the same logic for filtering trails by trailName
   state = toSignal(
-    toObservable(this.trailName)
+    //ChatGPT
+    combineLatest([
+      toObservable(this.trailName),
+      toObservable(this.difficultyLevel)
+    ])
     .pipe(
-      switchMap((trailName) => withLoadState(this.trailService.getTrails(trailName))),
+      switchMap(([trailName, difficultyLevel]) => withLoadState(this.trailService.getTrails(trailName, difficultyLevel))),
     ),
     {initialValue: this.initial},
   );

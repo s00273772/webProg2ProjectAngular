@@ -19,11 +19,16 @@ export class TrailService {
 
   //ChatGPT needed to create an interface for the trails object as the trails are stored inside a trails object
   //Angular documentation for HttpParams
-  getTrails(filter? : string): Observable<Trail[]>{
+  getTrails(trailName? : string, difficultyLevel?: string): Observable<Trail[]>{
     let baseParams = new HttpParams();
-    if (filter){
-      baseParams = baseParams.set('trailName', filter)
+
+    if (trailName){
+      baseParams = baseParams.set('trailName', trailName)
     } 
+
+    if(difficultyLevel){
+      baseParams = baseParams.set('difficultyLevel', difficultyLevel)
+    }
 
     return this.http
     .get<TrailList>(this.apiUrl, {params: baseParams})
