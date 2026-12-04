@@ -1,3 +1,5 @@
+ @let s = state();
+
 <h2>Trail List</h2>
 
 <!--Youtube video-->
@@ -6,31 +8,34 @@
   <mat-label>Trail Name</mat-label>
   <mat-select formControlName="trailName" (selectionChange)="trailNameChanged()">
     <mat-option value="">All</mat-option>
-    <mat-option value="Knocknarea">Knocknarea</mat-option>
-    <mat-option value="The Coomlough Horseshoe">The Coomlough Horseshoe</mat-option>
-    <mat-option value="Hill of Tara Walk">Hill of Tara Walk</mat-option>
-    <mat-option value="Mullaghmeen Forest">Mullaghmeen Forest</mat-option>
-    <mat-option value="Errigal">Errigal</mat-option>
-    <mat-option value="Ticknock">Ticknock</mat-option>
-    <mat-option value="Slieve Foye Loop">Slieve Foye Loop</mat-option>
+
+    @if(s.status === 'loaded'){
+    @for(trail of s.data; track trail.trailName){
+      <mat-option value="{{trail.trailName}}">{{trail.trailName}}</mat-option>
+    }
+  }
   </mat-select>
 </mat-form-field>
 </form>
 
 <div class="trail-list-container">
     
-    @let s = state();
+   
   @if (s.status === 'loading') {
     <p>Loading trails...</p>
   } @else if (s.status === 'error') {
     <p> {{ s.message }}</p>
-  } @else if (s.data.length === 0) {
+  } @else if (s.status === 'loaded'){
+     @if (s.data.length === 0) {
     <p>No trails available at the moment.</p>
-  } @else {
-      @for (trail of s.data; track trail._id) {
-        <app-trail-card [trail]="trail" />
-      }
+    } @else {
+        @for (trail of s.data; track trail._id) {
+          <app-trail-card [trail]="trail" />
+        }
+    }
   }
+  
+ 
 
 </div>
 
