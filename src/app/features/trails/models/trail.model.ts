@@ -7,6 +7,7 @@ export interface Trail {
     };
     country: string;
     difficultyLevel: string;
+    image: string;
 }
 
 export interface CreateTrailDto{
@@ -17,6 +18,7 @@ export interface CreateTrailDto{
     };
     country: string;
     difficultyLevel: string;
+    image: string;
 }
 
 export interface UpdateTrailDto{
@@ -27,6 +29,7 @@ export interface UpdateTrailDto{
     };
     country: string;
     difficultyLevel: string;
+    image: string;
 }
 
 //ChatGPT needed to create an interface for the trails object as the trails are stored inside a trails object

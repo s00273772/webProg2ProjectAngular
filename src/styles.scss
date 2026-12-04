@@ -49,8 +49,8 @@ body {
   flex-direction: column;
   gap: 0.5rem;
   margin: 10px;
-  min-height: 150px;
-  max-height: 150px;
+  min-height: 250px;
+  max-height: 250px;
   overflow-wrap: anywhere;
 }
 
@@ -81,4 +81,11 @@ mat-form-field{
   text-align: center;
 }
 
+
+.card-image{
+  height: 100px;
+  width: 150px;
+  display: block;
+  margin: 0 auto
+}
 

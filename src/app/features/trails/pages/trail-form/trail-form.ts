@@ -43,7 +43,7 @@ export class TrailForm implements OnInit {
 
     this.trailService.getTrailById(id).subscribe({
       next: (trail) =>
-        this.trailForm.patchValue({ trailName: trail.trailName, country: trail.country, difficultyLevel: trail.difficultyLevel, longitude: trail.locationCoordinates?.coordinates[0] ?? null, latitude: trail.locationCoordinates?.coordinates[1] ?? null }),
+        this.trailForm.patchValue({ trailName: trail.trailName, country: trail.country, difficultyLevel: trail.difficultyLevel, longitude: trail.locationCoordinates?.coordinates[0] ?? null, latitude: trail.locationCoordinates?.coordinates[1] ?? null, image: trail.image }),
       error: (err: Error) => this.saveError.set(err.message),
     });
   }
@@ -54,7 +54,8 @@ export class TrailForm implements OnInit {
     longitude: this.formBuilder.control<number | null>(null),
     latitude: this.formBuilder.control<number | null>(null),
     country: this.formBuilder.control(''),
-    difficultyLevel: ['', [Validators.required]]
+    difficultyLevel: ['', [Validators.required]],
+    image: ['']
   });
 
   //I asked ChatGPT how to save locationCoordinates using the form
@@ -62,7 +63,7 @@ export class TrailForm implements OnInit {
   onSubmit(): void{
     
     
-    const {trailName, latitude, longitude, country, difficultyLevel} = this.trailForm.getRawValue();
+    const {trailName, latitude, longitude, country, difficultyLevel, image} = this.trailForm.getRawValue();
     
    
     
@@ -74,7 +75,8 @@ export class TrailForm implements OnInit {
         coordinates: [Number(longitude), Number(latitude)]
       },
       country: country ?? '',
-      difficultyLevel: difficultyLevel ?? ''
+      difficultyLevel: difficultyLevel ?? '',
+      image: image ?? ''
 
     };
 

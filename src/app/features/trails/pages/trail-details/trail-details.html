@@ -9,6 +9,7 @@
   <p >{{ s.message }}</p>
 } @else {
   <h2>{{ s.data.trailName }}</h2>
+  <img src="{{s.data.image}}" alt="Photograph of {{s.data.trailName}}" class="card-image">
   <p>Country: {{ s.data.country }}</p>
   <p>Difficulty level: {{ s.data.difficultyLevel }}</p>
   @if(s.data.locationCoordinates?.coordinates?.[0] !== 0){
