@@ -16,13 +16,17 @@ export class HikerTrailService {
     private apiUrl = `${environment.apiUri}/hikerTrails`;
   
     
-    getHikerTrails(filter?: number): Observable<HikerTrail[]>{
+    getHikerTrails(rating?: number, hikerId?: string): Observable<HikerTrail[]>{
 
       let baseParams = new HttpParams();
 
-    if (filter){
-      baseParams = baseParams.set('rating', filter)
-    } 
+      if (rating){
+        baseParams = baseParams.set('rating', rating)
+      } 
+
+      if (hikerId){
+        baseParams = baseParams.set('hiker', hikerId)
+      } 
 
       return this.http
       .get<HikerTrailList>(this.apiUrl, {params: baseParams})

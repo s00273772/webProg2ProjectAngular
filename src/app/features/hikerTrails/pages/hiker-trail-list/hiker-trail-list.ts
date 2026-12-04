@@ -13,7 +13,7 @@ import { FormBuilder} from '@angular/forms';
 import { signal } from '@angular/core';
 import { HikerTrail } from '../../models/hikerTrail';
 import { switchMap } from 'rxjs';
-
+import { AuthCustomService } from '../../../../core/auth/auth-custom.service';
 //ChatGPT
 import { combineLatest } from 'rxjs';
 
@@ -25,11 +25,13 @@ import { combineLatest } from 'rxjs';
 })
 
 export class HikerTrailList {
+  protected auth = inject(AuthCustomService);
   private hikerTrailService = inject(HikerTrailService);
 
   private formBuilder = inject(FormBuilder);
 
   readonly rating = signal<number | null>(null);
+  readonly hikerId = signal(this.auth.currentUser()?._id);
 
   readonly initial: LoadState<HikerTrail[]> = {status: 'loading'};
   
@@ -48,9 +50,12 @@ export class HikerTrailList {
 
 
   state = toSignal(
-      toObservable(this.rating)
+    combineLatest([
+      toObservable(this.rating),
+      toObservable(this.hikerId)
+    ])
     .pipe(
-      switchMap((rating) => withLoadState(this.hikerTrailService.getHikerTrails(rating ?? undefined))),
+      switchMap(([rating, hikerId]) => withLoadState(this.hikerTrailService.getHikerTrails(rating ?? undefined, hikerId))),
     ),
     {initialValue: this.initial},
   );
