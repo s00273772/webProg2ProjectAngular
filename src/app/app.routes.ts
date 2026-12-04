@@ -53,7 +53,7 @@ export const routes: Routes = [
     },
     {
         path: 'hikerTrails',
-        component: HikerTrailList
+        component: HikerTrailList, canActivate: [authGuard]
     },
     {
         path:'hikerTrails/new',

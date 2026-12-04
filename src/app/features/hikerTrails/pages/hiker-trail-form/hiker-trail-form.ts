@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, computed} from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { CreateHikerTrailDto } from '../../models/hikerTrail';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -16,6 +16,7 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { input } from '@angular/core';
 import { HikerTrailService } from '../../services/hiker-trail.service';
 import { notBlank } from '../../../../shared/validators/not-blank.validator';
+import { AuthCustomService } from '../../../../core/auth/auth-custom.service';
 
 @Component({
   selector: 'app-hiker-trail-form',
@@ -27,76 +28,84 @@ import { notBlank } from '../../../../shared/validators/not-blank.validator';
 
 
 export class HikerTrailForm {
-   private formBuilder = inject(FormBuilder);
-    private hikerTrailService = inject(HikerTrailService);
-    private router = inject(Router);
-    private snackBar = inject(MatSnackBar);
 
-    private readonly _currentYear = new Date().getFullYear();
-    readonly minDate = new Date(this._currentYear - 20, 0, 1);
-    readonly maxDate = new Date();
+  protected auth = inject(AuthCustomService);
+
+  readonly hikerId = signal(this.auth.currentUser()?._id);
+
+  //ChatGPT
+  readonly hiker = computed(() => String(this.hikerId() ?? ''));
+
+  private formBuilder = inject(FormBuilder);
+  private hikerTrailService = inject(HikerTrailService);
+  private router = inject(Router);
+  private snackBar = inject(MatSnackBar);
+
+  private readonly _currentYear = new Date().getFullYear();
+  readonly minDate = new Date(this._currentYear - 20, 0, 1);
+  readonly maxDate = new Date();
+
+  saving = signal(false);
+  saveError = signal<string | null>(null);
   
-    saving = signal(false);
-    saveError = signal<string | null>(null);
-    
-    readonly id = input<string>();
+  readonly id = input<string>();
   
-    ngOnInit(): void{
-      const id = this.id();
-      if (!id) return;
-  
-      //Had to ask ChatGPT how to format dateHiked to send it to the backend in the correct format
-      this.hikerTrailService.getHikerTrailById(id).subscribe({
-        next: (hikerTrail) =>
-          this.hikerTrailForm.patchValue({trail: hikerTrail.trail, hiker: hikerTrail.hiker, dateHiked: new Date(hikerTrail.dateHiked), rating: hikerTrail.rating ?? undefined, picture: hikerTrail.picture ?? ""}),
-        error: (err: Error) => this.saveError.set(err.message),
-      });
-    }
-  
-    hikerTrailForm = this.formBuilder.nonNullable.group({
-      trail: ['', [Validators.required, notBlank]],
-      hiker: ['', [Validators.required, notBlank]],
-      dateHiked: [new Date(), [Validators.required]],
-      rating: this.formBuilder.control<number | null>(null, [Validators.min(1),
-        Validators.max(5),
-      ]),
-      picture: this.formBuilder.control(''),
+  ngOnInit(): void{
+    const id = this.id();
+    if (!id) return;
+
+    //Had to ask ChatGPT how to format dateHiked to send it to the backend in the correct format
+    this.hikerTrailService.getHikerTrailById(id).subscribe({
+      next: (hikerTrail) =>
+        this.hikerTrailForm.patchValue({trail: hikerTrail.trail, dateHiked: new Date(hikerTrail.dateHiked), rating: hikerTrail.rating ?? undefined, picture: hikerTrail.picture ?? ""}),
+      error: (err: Error) => this.saveError.set(err.message),
     });
+  }
+
+  hikerTrailForm = this.formBuilder.nonNullable.group({
+    trail: ['', [Validators.required, notBlank]],
+   // hiker: ['', [Validators.required, notBlank]],
+    dateHiked: [new Date(), [Validators.required]],
+    rating: this.formBuilder.control<number | null>(null, [Validators.min(1),
+      Validators.max(5),
+    ]),
+    picture: this.formBuilder.control(''),
+  });
   
-    onSubmit(): void{
-      const {trail, hiker, dateHiked, rating, picture} = this.hikerTrailForm.getRawValue();
-      const newHikerTrail: CreateHikerTrailDto = {trail, hiker, 
-        //Had to ask ChatGPT how to format dateHiked to send it to the backend in the correct format
-        dateHiked: [
-          dateHiked.getFullYear(),
-          String(dateHiked.getMonth() + 1).padStart(2,'0'),
-          String(dateHiked.getDate()).padStart(2, '0')].join('-'), 
-        rating: rating ?? undefined, picture: picture ?? ""};
-      
-      this.saving.set(true);
-      this.saveError.set(null);
+  onSubmit(): void{
+    const {trail, dateHiked, rating, picture} = this.hikerTrailForm.getRawValue();
+    const newHikerTrail: CreateHikerTrailDto = {trail, hiker: this.hiker(), 
+      //Had to ask ChatGPT how to format dateHiked to send it to the backend in the correct format
+      dateHiked: [
+        dateHiked.getFullYear(),
+        String(dateHiked.getMonth() + 1).padStart(2,'0'),
+        String(dateHiked.getDate()).padStart(2, '0')].join('-'), 
+      rating: rating ?? undefined, picture: picture ?? ""};
+    
+    this.saving.set(true);
+    this.saveError.set(null);
+
+
+    this.hikerTrailForm.disable();
+
+    
+    const id = this.id();
+    const request = id ? this.hikerTrailService.updateHikerTrail(id, newHikerTrail)
+    : this.hikerTrailService.addHikerTrail(newHikerTrail);
   
-  
-      this.hikerTrailForm.disable();
-  
-     
-     const id = this.id();
-     const request = id ? this.hikerTrailService.updateHikerTrail(id, newHikerTrail)
-     : this.hikerTrailService.addHikerTrail(newHikerTrail);
-  
-     request.subscribe({
-        next: (response) => {
-          this.snackBar.open(`${newHikerTrail.hiker} saved`, 'Close', {
-            duration: 10000
-          });
-          console.log('HikerTrail added successfully:', response);
-          this.router.navigate(['/hikerTrails']); 
-        },
-        error: (error)=>{
-          this.saveError.set(error.message);
-          this.saving.set(false);
-          this.hikerTrailForm.enable();
-        }
-      });
-    }
+    request.subscribe({
+      next: (response) => {
+        this.snackBar.open(`${newHikerTrail.hiker} saved`, 'Close', {
+          duration: 10000
+        });
+        console.log('HikerTrail added successfully:', response);
+        this.router.navigate(['/hikerTrails']); 
+      },
+      error: (error)=>{
+        this.saveError.set(error.message);
+        this.saving.set(false);
+        this.hikerTrailForm.enable();
+      }
+    });
+  }
 }
