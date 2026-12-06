@@ -17,6 +17,8 @@ import { input } from '@angular/core';
 import { HikerTrailService } from '../../services/hiker-trail.service';
 import { notBlank } from '../../../../shared/validators/not-blank.validator';
 import { AuthCustomService } from '../../../../core/auth/auth-custom.service';
+import { ActivatedRoute } from '@angular/router';
+
 
 @Component({
   selector: 'app-hiker-trail-form',
@@ -32,6 +34,7 @@ export class HikerTrailForm {
   protected auth = inject(AuthCustomService);
 
   readonly hikerId = signal(this.auth.currentUser()?._id);
+  
 
   //ChatGPT
   readonly hiker = computed(() => String(this.hikerId() ?? ''));
@@ -40,6 +43,7 @@ export class HikerTrailForm {
   private hikerTrailService = inject(HikerTrailService);
   private router = inject(Router);
   private snackBar = inject(MatSnackBar);
+   private route = inject(ActivatedRoute);
 
   private readonly _currentYear = new Date().getFullYear();
   readonly minDate = new Date(this._currentYear - 20, 0, 1);
@@ -49,21 +53,31 @@ export class HikerTrailForm {
   saveError = signal<string | null>(null);
   
   readonly id = input<string>();
+
+  trailId: string = '';
+
+  
   
   ngOnInit(): void{
+    //ChatGPT
+    const trail = this.route.snapshot.paramMap.get('id');
+    if (!trail) return;
+
+    this.trailId = trail;
+
     const id = this.id();
     if (!id) return;
 
     //Had to ask ChatGPT how to format dateHiked to send it to the backend in the correct format
     this.hikerTrailService.getHikerTrailById(id).subscribe({
       next: (hikerTrail) =>
-        this.hikerTrailForm.patchValue({trail: hikerTrail.trail, dateHiked: new Date(hikerTrail.dateHiked), rating: hikerTrail.rating ?? undefined, picture: hikerTrail.picture ?? ""}),
+        this.hikerTrailForm.patchValue({dateHiked: new Date(hikerTrail.dateHiked), rating: hikerTrail.rating ?? undefined, picture: hikerTrail.picture ?? ""}),
       error: (err: Error) => this.saveError.set(err.message),
     });
   }
 
   hikerTrailForm = this.formBuilder.nonNullable.group({
-    trail: ['', [Validators.required, notBlank]],
+    //trail: ['', [Validators.required, notBlank]],
    // hiker: ['', [Validators.required, notBlank]],
     dateHiked: [new Date(), [Validators.required]],
     rating: this.formBuilder.control<number | null>(null, [Validators.min(1),
@@ -73,8 +87,8 @@ export class HikerTrailForm {
   });
   
   onSubmit(): void{
-    const {trail, dateHiked, rating, picture} = this.hikerTrailForm.getRawValue();
-    const newHikerTrail: CreateHikerTrailDto = {trail, hiker: this.hiker(), 
+    const {dateHiked, rating, picture} = this.hikerTrailForm.getRawValue();
+    const newHikerTrail: CreateHikerTrailDto = {trail: this.trailId, hiker: this.hiker(), 
       //Had to ask ChatGPT how to format dateHiked to send it to the backend in the correct format
       dateHiked: [
         dateHiked.getFullYear(),
