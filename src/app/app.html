@@ -4,7 +4,7 @@
     <a mat-button href="/trails">Trails</a>
     
     @if (auth.isAuthenticated()) {
-        <a mat-button href="/hikerTrails/new">Log a hike</a>
+        <a mat-button href="/hikerTrails">My Hikes</a>
         <button mat-button (click)="auth.logout()">Logout</button>
     } @else {
         <a mat-button href="/hikers/new">Sign up</a>

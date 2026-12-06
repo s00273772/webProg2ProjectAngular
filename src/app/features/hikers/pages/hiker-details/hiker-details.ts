@@ -2,7 +2,6 @@ import { Component, inject, signal } from '@angular/core';
 import { HikerService } from '../../services/hiker.service';
 import { Hiker } from '../../models/hiker.model';
 import { switchMap } from 'rxjs';
-import { AsyncPipe } from '@angular/common';
 import { input } from '@angular/core';
 import { LoadState } from '../../../../shared/load-state';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
@@ -15,7 +14,7 @@ import { AuthCustomService } from '../../../../core/auth/auth-custom.service';
 
 @Component({
   selector: 'app-hiker-details',
-  imports: [AsyncPipe, RouterLink, MatButtonModule, MatCardModule],
+  imports: [RouterLink, MatButtonModule, MatCardModule],
   templateUrl: './hiker-details.html',
   styleUrl: './hiker-details.scss',
 })

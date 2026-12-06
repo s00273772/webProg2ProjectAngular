@@ -54,26 +54,42 @@ export class HikerTrailForm {
   
   readonly id = input<string>();
 
+  isEdit = signal(false);
   trailId: string = '';
 
   
   
   ngOnInit(): void{
     //ChatGPT
-    const trail = this.route.snapshot.paramMap.get('id');
-    if (!trail) return;
+    if(this.router.url.includes('edit')){
+      this.isEdit.set(true);
+     // console.log(String(this.isEdit));
+      const id = this.id();
+     // console.log(String(id));
+      if (!id) return;
 
-    this.trailId = trail;
+      //console.log(String(this.hiker));
 
-    const id = this.id();
-    if (!id) return;
+      //Had to ask ChatGPT how to format dateHiked to send it to the backend in the correct format
+      this.hikerTrailService.getHikerTrailById(id).subscribe({
+        next: (hikerTrail) =>{
+          this.trailId = hikerTrail.trail;
+          this.hikerTrailForm.patchValue({dateHiked: new Date(hikerTrail.dateHiked), rating: hikerTrail.rating ?? undefined, picture: hikerTrail.picture ?? ""})},
+        error: (err: Error) => this.saveError.set(err.message),
+      });
+      
 
-    //Had to ask ChatGPT how to format dateHiked to send it to the backend in the correct format
-    this.hikerTrailService.getHikerTrailById(id).subscribe({
-      next: (hikerTrail) =>
-        this.hikerTrailForm.patchValue({dateHiked: new Date(hikerTrail.dateHiked), rating: hikerTrail.rating ?? undefined, picture: hikerTrail.picture ?? ""}),
-      error: (err: Error) => this.saveError.set(err.message),
-    });
+    }else{
+      const trail = this.route.snapshot.paramMap.get('id');
+      if (!trail) return;
+
+      this.trailId = trail;
+    }
+
+    
+    
+
+    
   }
 
   hikerTrailForm = this.formBuilder.nonNullable.group({
@@ -87,6 +103,7 @@ export class HikerTrailForm {
   });
   
   onSubmit(): void{
+
     const {dateHiked, rating, picture} = this.hikerTrailForm.getRawValue();
     const newHikerTrail: CreateHikerTrailDto = {trail: this.trailId, hiker: this.hiker(), 
       //Had to ask ChatGPT how to format dateHiked to send it to the backend in the correct format
@@ -104,7 +121,9 @@ export class HikerTrailForm {
 
     
     const id = this.id();
-    const request = id ? this.hikerTrailService.updateHikerTrail(id, newHikerTrail)
+    const edit = this.isEdit()
+
+    const request = id && edit ? this.hikerTrailService.updateHikerTrail(id, newHikerTrail)
     : this.hikerTrailService.addHikerTrail(newHikerTrail);
   
     request.subscribe({

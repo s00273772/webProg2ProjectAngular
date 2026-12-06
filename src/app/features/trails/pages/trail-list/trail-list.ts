@@ -1,6 +1,5 @@
 import { Component, inject } from '@angular/core';
 import { TrailService } from '../../services/trail.service';
-import { AsyncPipe } from '@angular/common';
 import { TrailCard } from '../trail-card/trail-card';
 import { toSignal, toObservable } from '@angular/core/rxjs-interop';
 import { withLoadState } from '../../../../shared/load-state';
@@ -20,7 +19,7 @@ import { combineLatest } from 'rxjs';
 
 @Component({
   selector: 'app-trail-list',
-  imports: [AsyncPipe, TrailCard, ReactiveFormsModule, MatInputModule, MatSelectModule, MatFormFieldModule],
+  imports: [TrailCard, ReactiveFormsModule, MatInputModule, MatSelectModule, MatFormFieldModule],
   templateUrl: './trail-list.html',
   styleUrl: './trail-list.scss',
 })

@@ -1,6 +1,5 @@
 import { Component, inject } from '@angular/core';
 import { HikerTrailService } from '../../services/hiker-trail.service';
-import { AsyncPipe } from '@angular/common';
 import { HikerTrailCard } from '../hiker-trail-card/hiker-trail-card';
 import { toSignal, toObservable} from '@angular/core/rxjs-interop';
 import { withLoadState } from '../../../../shared/load-state';
@@ -19,7 +18,7 @@ import { combineLatest } from 'rxjs';
 
 @Component({
   selector: 'app-hiker-trail-list',
-  imports: [AsyncPipe, HikerTrailCard, ReactiveFormsModule, MatInputModule, MatSelectModule, MatFormFieldModule],
+  imports: [HikerTrailCard, ReactiveFormsModule, MatInputModule, MatSelectModule, MatFormFieldModule],
   templateUrl: './hiker-trail-list.html',
   styleUrl: './hiker-trail-list.scss',
 })

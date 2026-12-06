@@ -2,9 +2,6 @@ import { Routes } from '@angular/router';
 import { TrailList } from './features/trails/pages/trail-list/trail-list';
 import { TrailDetails } from './features/trails/pages/trail-details/trail-details';
 import { TrailForm } from './features/trails/pages/trail-form/trail-form';
-import { HikerList } from './features/hikers/pages/hiker-list/hiker-list';
-import { HikerDetails } from './features/hikers/pages/hiker-details/hiker-details';
-import { HikerForm } from './features/hikers/pages/hiker-form/hiker-form';
 import { HikerTrailList } from './features/hikerTrails/pages/hiker-trail-list/hiker-trail-list';
 import { HikerTrailForm } from './features/hikerTrails/pages/hiker-trail-form/hiker-trail-form';
 import { HikerTrailDetails } from './features/hikerTrails/pages/hiker-trail-details/hiker-trail-details';
@@ -35,7 +32,7 @@ export const routes: Routes = [
         path: 'trails/:id/edit',
         component: TrailForm, canActivate: [authGuard]
     },
-    {
+  /*  {
         path: 'hikers',
         component: HikerList
     },
@@ -50,7 +47,7 @@ export const routes: Routes = [
     {
         path: 'hikers/:id/edit',
         component: HikerForm, canActivate: [authGuard]
-    },
+    },*/
     {
         path: 'hikerTrails',
         component: HikerTrailList, canActivate: [authGuard]
