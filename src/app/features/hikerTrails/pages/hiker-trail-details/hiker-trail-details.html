@@ -12,7 +12,6 @@
   @if(s.data.picture){
     <img src="{{ s.data.picture }}" alt="Photograph of {{s.data.trail}}" class="card-image">
   }
-  <p>Trail ID: {{ s.data.trail }}</p>
   <p>Date hiked: {{ s.data.dateHiked }}</p>
   @if(s.data.rating){
     <p>Rating: {{ s.data.rating }}</p>
@@ -20,7 +19,8 @@
 
   
   @if (isAuthenicated()) {
-    <a matButton="filled" [routerLink]="['/hikerTrails', s.data._id, 'edit']">Edit hiker trail</a>
+    <a matButton="filled" [routerLink]="['/hikerTrails', s.data._id, 'edit']">Edit hike</a>
+    <a matButton="filled" [routerLink]="['/trails', s.data.trail]">View trail</a>
     <button matButton="outlined" (click)="deleteHikerTrail(s.data)" [disabled]="deleting()">
       Delete
     </button>

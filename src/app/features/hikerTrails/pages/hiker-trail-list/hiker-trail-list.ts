@@ -30,12 +30,14 @@ export class HikerTrailList {
   private formBuilder = inject(FormBuilder);
 
   readonly rating = signal<number | null>(null);
+  readonly trail = signal<string | null>(null);
   readonly hikerId = signal(this.auth.currentUser()?._id);
 
   readonly initial: LoadState<HikerTrail[]> = {status: 'loading'};
   
     filterHikerTrailsForm = this.formBuilder.nonNullable.group({
-      rating: this.formBuilder.control<number | null>(null)
+      rating: this.formBuilder.control<number | null>(null),
+      trail: this.formBuilder.control('')
     });
   
   hikerTrails = toSignal(this.hikerTrailService.getHikerTrails());
@@ -46,15 +48,23 @@ export class HikerTrailList {
     this.rating.set(rating);
   }
 
+  trailChanged(){
+   const trail = this.filterHikerTrailsForm.controls['trail'].value;
+    
+    this.trail.set(trail);
+  }
+
 
 
   state = toSignal(
     combineLatest([
       toObservable(this.rating),
+      toObservable(this.trail),
       toObservable(this.hikerId)
+      
     ])
     .pipe(
-      switchMap(([rating, hikerId]) => withLoadState(this.hikerTrailService.getHikerTrails(rating ?? undefined, hikerId))),
+      switchMap(([rating, trail, hikerId,]) => withLoadState(this.hikerTrailService.getHikerTrails(rating ?? undefined, trail ?? undefined, hikerId))),
     ),
     {initialValue: this.initial},
   );

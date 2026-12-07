@@ -52,10 +52,11 @@ export const routes: Routes = [
         path: 'hikerTrails',
         component: HikerTrailList, canActivate: [authGuard]
     },
-    {
+    /*{
         path:'hikerTrails/new',
         component: HikerTrailForm, canActivate: [authGuard]
-    },
+    },*/
+    //logging a hike for a trail
     {
         path:'hikerTrails/new/:id',
         component: HikerTrailForm, canActivate: [authGuard]
@@ -64,6 +65,7 @@ export const routes: Routes = [
         path: 'hikerTrails/:id',
         component: HikerTrailDetails
     },
+    //editing an existing hikerTrail
     {
         path: 'hikerTrails/:id/edit',
         component: HikerTrailForm, canActivate: [authGuard]

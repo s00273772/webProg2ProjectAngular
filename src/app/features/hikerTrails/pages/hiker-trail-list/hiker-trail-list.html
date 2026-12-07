@@ -1,10 +1,22 @@
 @let s = state();
 
 <h2>Hikes List</h2>
-<div class="hiker-list-container">
   
   <!--Youtube video-->
 <form [formGroup]="filterHikerTrailsForm">
+  <mat-form-field>
+    <mat-label>Trail</mat-label>
+    <mat-select formControlName="trail" (selectionChange)="trailChanged()">
+      <mat-option value="">All</mat-option>
+      <mat-option value="6af30d41e8521e073aeefef7">The Coomlough Horseshoe</mat-option>
+      <mat-option value="6af30db9e8521e073aeefef8">Hill of Tara Walk</mat-option>
+      <mat-option value="6af30e01e8521e073aeefef9">Mullaghmeen Forest</mat-option>
+      <mat-option value="6af3823402fcf464622a68c1">Ticknock</mat-option>
+      <mat-option value="6af4869bafbc81d4ce2accad">Slieve Foye Loop</mat-option>
+      <mat-option value="6b06fea0c3ff97510d3f3ab5">Errigal</mat-option>
+      <mat-option value="6b127e314469ae094b70d621">Knocknarea</mat-option>
+    </mat-select>
+  </mat-form-field>
   <mat-form-field>
     <mat-label>Rating</mat-label>
     <mat-select formControlName="rating" (selectionChange)="ratingChanged()">
@@ -28,5 +40,3 @@
         <app-hiker-trail-card [hikerTrail]="hikerTrail" />
       }
   }
-
-</div>
