@@ -17,11 +17,11 @@
   }
 
   @if (isAuthenicated()) {
-    <a matButton="filled" [routerLink]="['/trails', s.data._id, 'edit']">Edit trail</a>
+   <!-- <a matButton="filled" [routerLink]="['/trails', s.data._id, 'edit']">Edit trail</a> -->
     <a matButton="filled" [routerLink]="['/hikerTrails/new', s.data._id]">Log a hike for this trail</a>
-    <button matButton="outlined" (click)="deleteTrail(s.data)" [disabled]="deleting()">
+    <!--<button matButton="outlined" (click)="deleteTrail(s.data)" [disabled]="deleting()">
       Delete
-    </button>
+    </button>-->
   }
 
   @if(deleteError(); as message){
