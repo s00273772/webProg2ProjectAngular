@@ -1,37 +1,39 @@
-
-<h2>Hike Details</h2>
-<mat-card class="details-card">
-<mat-card-content>
-  
 @let s = state();
-@if (s.status === 'loading') {
-  <p>Loading hikerTrail details...</p>
-} @else if (s.status === 'error') {
-  <p >{{ s.message }}</p>
-} @else {
-  @if(s.data.picture){
-    <img src="{{ s.data.picture }}" alt="Photograph of {{s.data.trail}}" class="card-image">
-  }
-  <p>Date hiked: {{ s.data.dateHiked }}</p>
-  @if(s.data.rating){
-    <p>Rating: {{ s.data.rating }}</p>
-  }
+<h2>Hike Details</h2>
+
+<mat-card class="details-card">
+  @if (s.status === 'loading') {
+    <p>Loading hikerTrail details...</p>
+  } @else if (s.status === 'error') {
+    <p >{{ s.message }}</p>
+  } @else {
+    <mat-card-content>
+      @if(s.data.picture){
+        <img src="{{ s.data.picture }}" alt="Photograph of {{s.data.trail}}" class="details-card-image">
+      }
+      <p>Date hiked: {{ s.data.dateHiked }}</p>
+      @if(s.data.rating){
+        <p>Rating: {{ s.data.rating }}</p>
+      }
+
+      <mat-card-actions>
+        @if (isAuthenicated()) {
+          <a matButton="filled" [routerLink]="['/hikerTrails', s.data._id, 'edit']">Edit hike</a>
+          <a matButton="filled" [routerLink]="['/trails', s.data.trail]">View trail</a>
+          <button matButton="outlined" (click)="deleteHikerTrail(s.data)" [disabled]="deleting()">
+            Delete
+          </button>
+      }
+      </mat-card-actions>
+
+      @if(deleteError(); as message){
+        <p class="error">{{message}}</p>
+      }
 
   
-  @if (isAuthenicated()) {
-    <a matButton="filled" [routerLink]="['/hikerTrails', s.data._id, 'edit']">Edit hike</a>
-    <a matButton="filled" [routerLink]="['/trails', s.data.trail]">View trail</a>
-    <button matButton="outlined" (click)="deleteHikerTrail(s.data)" [disabled]="deleting()">
-      Delete
-    </button>
-  }
-
-  @if(deleteError(); as message){
-    <p class="error">{{message}}</p>
-  }
-
+  </mat-card-content>
 }
-</mat-card-content>
+
 </mat-card>
 
 

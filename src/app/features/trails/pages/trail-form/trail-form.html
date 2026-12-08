@@ -77,7 +77,7 @@
     }
 
     <div class="button-group">
-        <button matButton="filled" type="Submit" [disabled]="saving()  || trailForm.invalid">
+        <button matButton="filled" type="Submit" [disabled]="saving()  || trailForm.invalid" >
             {{ saving() ? 'Saving...' : 'Save trail'}}</button>
             <a matButton [routerLink]="id() ? ['/trails', id()] : ['/trails']">Cancel</a>
     </div>

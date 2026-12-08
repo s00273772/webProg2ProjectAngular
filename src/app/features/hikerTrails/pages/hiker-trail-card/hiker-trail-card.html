@@ -1,11 +1,13 @@
-<mat-card class="card">
+<mat-card class="hike-card" appearance="outlined">
     <mat-card-content>
         @if(hikerTrail().picture){
-            <img src="{{hikerTrail().picture}}" alt="Photograph of {{hikerTrail().trail}}" class="card-image">
+            <img src="{{hikerTrail().picture}}" alt="Photograph of {{hikerTrail().trail}}" class="details-card-image">
         }
     <p>Date hiked: {{hikerTrail().dateHiked}}</p>
     <p>Rating: {{hikerTrail().rating}}</p>
     </mat-card-content>
-
-    <a matButton [routerLink]="['/hikerTrails', hikerTrail()._id]">View hike details</a>
+    <mat-card-actions>
+        <a matButton [routerLink]="['/hikerTrails', hikerTrail()._id]">View hike details</a>
+    </mat-card-actions>
+    
 </mat-card>

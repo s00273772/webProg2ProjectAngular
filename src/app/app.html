@@ -1,8 +1,14 @@
-<mat-toolbar>
-    <span>Hiking Trails App</span>
+<mat-toolbar >
+    <mat-toolbar-row class="navigation">
+        <span>Hiking Trails App</span>
+    </mat-toolbar-row>
     
-    @if (auth.isAuthenticated()) {
+    <mat-toolbar-row class="navigation">
+        @if (auth.isAuthenticated()) {
         <span>Hello, {{ auth.currentUser()?.username }}!</span>
+
+    
+        
         <a mat-button href="/trails">Trails</a>
         <a mat-button href="/trails/new">Add a new trail</a>
         <a mat-button href="/hikerTrails">My Hikes</a>
@@ -12,6 +18,8 @@
         <a mat-button routerLink="/register">Sign up</a>
         <a mat-button routerLink="/login">Login</a>
     }
+    </mat-toolbar-row>
+    
 
 </mat-toolbar>
 <router-outlet />

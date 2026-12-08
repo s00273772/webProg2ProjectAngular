@@ -63,7 +63,7 @@ export const routes: Routes = [
     },
     {
         path: 'hikerTrails/:id',
-        component: HikerTrailDetails
+        component: HikerTrailDetails, canActivate: [authGuard]
     },
     //editing an existing hikerTrail
     {
