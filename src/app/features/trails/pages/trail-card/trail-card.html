@@ -3,7 +3,5 @@
         <mat-card-title>{{trail().trailName}} </mat-card-title>
     </mat-card-header>
      <img mat-card-image src="{{trail().image}}" alt="Photograph of {{trail().trailName}}" class="card-image">
-    <mat-card-actions>
-        <a matButton [routerLink]="['/trails', trail()._id]">View trail details</a>
-    </mat-card-actions>
+     <a matButton [routerLink]="['/trails', trail()._id]">View trail details</a>
 </mat-card>
