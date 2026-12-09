@@ -3,10 +3,12 @@ import { RouterOutlet, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { AuthCustomService } from './core/auth/auth-custom.service';
+import { MatIconModule } from '@angular/material/icon';
+
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, MatButtonModule, MatToolbarModule, RouterLink],
+  imports: [RouterOutlet, MatButtonModule, MatToolbarModule, MatIconModule, RouterLink],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

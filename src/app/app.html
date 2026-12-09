@@ -3,7 +3,13 @@
         <span>Hiking Trails App</span>
     </mat-toolbar-row>
     
+    
+
     <mat-toolbar-row class="navigation">
+        <button matIconButton>
+            <mat-icon>menu</mat-icon>
+        </button>
+        
         @if (auth.isAuthenticated()) {
         <span>Hello, {{ auth.currentUser()?.username }}!</span>
 
