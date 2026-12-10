@@ -55,6 +55,7 @@ export class TrailList {
 
   //I used ChatGPT to explain the state change for getTrailById in more detail
   //then I implemented the same logic for filtering trails by trailName
+  //later I asked ChatGPT how to send more than one value to the service for filtering and used combineLatest
   state = toSignal(
     //ChatGPT
     combineLatest([

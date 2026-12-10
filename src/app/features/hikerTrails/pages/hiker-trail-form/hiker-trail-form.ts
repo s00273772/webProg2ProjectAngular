@@ -33,11 +33,11 @@ export class HikerTrailForm {
 
   protected auth = inject(AuthCustomService);
 
-  readonly hikerId = signal(this.auth.currentUser()?._id);
+  readonly hikerId = signal(this.auth.currentUser()?._id ?? '');
   
 
   //ChatGPT
-  readonly hiker = computed(() => String(this.hikerId() ?? ''));
+  //readonly hiker = computed(() => String(this.hikerId() ?? ''));
 
   private formBuilder = inject(FormBuilder);
   private hikerTrailService = inject(HikerTrailService);
@@ -96,7 +96,7 @@ export class HikerTrailForm {
   onSubmit(): void{
 
     const {dateHiked, rating, picture} = this.hikerTrailForm.getRawValue();
-    const newHikerTrail: CreateHikerTrailDto = {trail: this.trailId, hiker: this.hiker(), 
+    const newHikerTrail: CreateHikerTrailDto = {trail: this.trailId, hiker: this.hikerId(), 
       //Had to ask ChatGPT how to format dateHiked to send it to the backend in the correct format
       dateHiked: [
         dateHiked.getFullYear(),

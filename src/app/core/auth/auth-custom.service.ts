@@ -19,9 +19,6 @@ interface TokenPayload {
   exp: number; // expires at (seconds since 1970)
 }
 
-
-
-
 @Injectable({
   providedIn: 'root',
 })
