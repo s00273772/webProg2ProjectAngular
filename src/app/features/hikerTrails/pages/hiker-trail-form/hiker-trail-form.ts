@@ -85,20 +85,11 @@ export class HikerTrailForm {
 
       this.trailId = trail;
     }
-
-    
-    
-
-    
   }
 
   hikerTrailForm = this.formBuilder.nonNullable.group({
-    //trail: ['', [Validators.required, notBlank]],
-   // hiker: ['', [Validators.required, notBlank]],
     dateHiked: [new Date(), [Validators.required]],
-    rating: this.formBuilder.control<number | null>(null, [Validators.min(1),
-      Validators.max(5),
-    ]),
+    rating: this.formBuilder.control<number | null>(null, [Validators.min(1), Validators.max(5),]),
     picture: this.formBuilder.control(''),
   });
   

@@ -1,4 +1,4 @@
-export interface Hiker {
+ export interface Hiker {
     _id:string;
     username: string;
     email: string;

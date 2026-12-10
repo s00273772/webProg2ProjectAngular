@@ -26,13 +26,13 @@ export const routes: Routes = [
     },
     {
         path: 'trails/:id',
-        component: TrailDetails
+        component: TrailDetails, canActivate: [authGuard]
     },
-    {
+  /*   {
         path: 'trails/:id/edit',
         component: TrailForm, canActivate: [authGuard]
     },
-  /*  {
+   {
         path: 'hikers',
         component: HikerList
     },

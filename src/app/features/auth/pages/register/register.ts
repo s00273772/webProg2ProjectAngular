@@ -33,8 +33,7 @@ export class Register {
    
   
     hikerForm = this.formBuilder.nonNullable.group({
-      username: ['', [Validators.required, Validators.minLength(1),
-        Validators.maxLength(30), notBlank]],
+      username: ['', [Validators.required, Validators.minLength(1), Validators.maxLength(30), notBlank]],
       email: ['', [Validators.required, Validators.maxLength(30), notBlank]],
       password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(20), notBlank]],
       country: this.formBuilder.control(''),
